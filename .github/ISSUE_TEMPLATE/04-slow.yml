@@ -3,7 +3,6 @@ description: Waiting, memory, processor, battery
 labels:
 - kind/slow
 - status/new
-type: Bug
 body:
 - type: markdown
   attributes:

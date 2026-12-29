@@ -3,7 +3,6 @@ description: Something Loomset cannot do yet
 labels:
 - kind/idea
 - status/new
-type: Feature
 body:
 - type: markdown
   attributes:

@@ -3,7 +3,6 @@ description: A coding tool, a model, or a program you work with
 labels:
 - kind/connect
 - status/new
-type: Feature
 body:
 - type: input
   id: name

@@ -3,7 +3,6 @@ description: It does something else than it should
 labels:
 - kind/fault
 - status/new
-type: Bug
 body:
 - type: markdown
   attributes:

@@ -3,7 +3,6 @@ description: The app stopped, froze, or did not start again
 labels:
 - kind/crash
 - status/new
-type: Bug
 body:
 - type: markdown
   attributes:

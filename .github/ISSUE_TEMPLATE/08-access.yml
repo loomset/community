@@ -3,7 +3,6 @@ description: Contrast, size, keyboard, VoiceOver, movement
 labels:
 - kind/access
 - status/new
-type: Bug
 body:
 - type: markdown
   attributes:

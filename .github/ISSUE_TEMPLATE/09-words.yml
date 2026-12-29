@@ -3,7 +3,6 @@ description: Something is wrong, missing or hard to understand
 labels:
 - kind/words
 - status/new
-type: Task
 body:
 - type: dropdown
   id: place

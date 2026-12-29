@@ -3,7 +3,6 @@ description: It works, but it could be easier
 labels:
 - kind/better
 - status/new
-type: Feature
 body:
 - type: dropdown
   id: area

@@ -3,7 +3,6 @@ description: Downloading, the first start, coding tools, an update
 labels:
 - kind/setup
 - status/new
-type: Bug
 body:
 - type: markdown
   attributes:
