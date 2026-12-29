@@ -1,0 +1,88 @@
+# Gives a new issue its labels for the part, the device and the coding tool, from the answers in the form.
+# It only adds, and never to a group that has a label already. Start it by hand to test it: that changes nothing.
+name: Labels from the form
+on:
+  issues:
+    types: [opened, edited]
+  workflow_dispatch:
+permissions:
+  issues: write
+concurrency:
+  group: labels-${{ github.event.issue.number || 'test' }}
+jobs:
+  labels:
+    if: github.repository == 'loomset/community'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            // The questions of our forms, and the label for each answer
+            const MAP = {
+              "Which part of Loomset?": {
+                "Board, sprints and epics": "area/board",
+                "Tickets and runs": "area/tickets",
+                "Topics and terminals": "area/topics",
+                "Chats, files and voice": "area/chats",
+                "Agents and roles": "area/agents",
+                "Workflows": "area/workflows",
+                "Mission Control": "area/mission-control",
+                "Inbox and notifications": "area/inbox",
+                "Code and pull requests": "area/code",
+                "Browser and simulator": "area/browser",
+                "Tests": "area/tests",
+                "Automations": "area/automations",
+                "Missions": "area/missions",
+                "Teams and seats": "area/teams",
+                "Plans, account and payment": "area/account",
+                "Workspaces and settings": "area/settings",
+                "Installing and updating": "area/updates",
+                "The website": "area/website"
+              },
+              "Where?": {
+                "Mac with Apple silicon": "platform/mac-apple-silicon",
+                "Mac with Intel": "platform/mac-intel",
+                "iPhone": "platform/iphone",
+                "iPad": "platform/ipad",
+                "The website": "platform/web"
+              },
+              "With which coding tool?": {
+                "Claude Code": "tool/claude-code",
+                "Codex": "tool/codex",
+                "Gemini CLI": "tool/gemini-cli",
+                "GitHub Copilot": "tool/github-copilot",
+                "Cursor": "tool/cursor",
+                "Grok Build": "tool/grok-build",
+                "OpenCode": "tool/opencode",
+                "A model on my own Mac": "tool/local-model"
+              }
+            };
+            // What somebody wrote is only compared with this list. Nothing of it is ever run
+            function pick(body, have) {
+              const parts = String(body || '').replace(/\r/g, '').split(/^### /m).slice(1), add = new Set();
+              for (const part of parts) {
+                const at = part.indexOf('\n'); if (at < 0) continue;
+                const list = MAP[part.slice(0, at).trim()], answer = part.slice(at).trim(); if (!list) continue;
+                for (const one of list[answer] ? [answer] : answer.split(', ')) if (Object.hasOwn(list, one)) add.add(list[one]);
+              }
+              if (have.includes('kind/setup')) add.add('area/updates'); // that form does not ask for the part
+              // a group that has a label already was set by a person, or before: it stays as it is
+              const groups = new Set(have.map((l) => l.split('/')[0]));
+              return [...add].filter((l) => !groups.has(l.split('/')[0]));
+            }
+
+            if (context.eventName === 'workflow_dispatch') {
+              const same = (a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error('Expected ' + JSON.stringify(b) + ', got ' + JSON.stringify(a)); };
+              same(pick('### Which part of Loomset?\n\nBoard, sprints and epics\n\n### Where?\n\nMac with Apple silicon, iPhone', ['kind/fault']), ['area/board', 'platform/mac-apple-silicon', 'platform/iphone']);
+              same(pick('### Which part of Loomset?\n\nTests', ['area/code']), []);
+              same(pick('### Which part of Loomset?\n\n_No response_', []), []);
+              const { data } = await github.rest.issues.getLabel({ ...context.repo, name: 'area/board' });
+              core.info('The helper works, and the label ' + data.name + ' is there.');
+              return;
+            }
+            const issue = context.payload.issue;
+            const labels = pick(issue.body, issue.labels.map((l) => l.name));
+            if (!labels.length) { core.info('Nothing to add.'); return; }
+            await github.rest.issues.addLabels({ ...context.repo, issue_number: issue.number, labels });
+            core.info('Added ' + labels.join(', '));
