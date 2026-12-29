@@ -1,0 +1,43 @@
+name: A question
+description: How something is done, or whether it is possible
+labels:
+- kind/question
+- status/new
+body:
+- type: markdown
+  attributes:
+    value: '**Everybody can read this.** Please leave out passwords, keys, private code, and names of customers.'
+- type: dropdown
+  id: area
+  attributes:
+    label: Which part of Loomset?
+    options:
+    - Board, sprints and epics
+    - Tickets and runs
+    - Topics and terminals
+    - Chats, files and voice
+    - Agents and roles
+    - Workflows
+    - Mission Control
+    - Inbox and notifications
+    - Code and pull requests
+    - Browser and simulator
+    - Tests
+    - Automations
+    - Missions
+    - Teams and seats
+    - Plans, account and payment
+    - Workspaces and settings
+    - Installing and updating
+    - The website
+    - I do not know
+- type: textarea
+  id: question
+  attributes:
+    label: What would you like to know?
+  validations:
+    required: true
+- type: textarea
+  id: tried
+  attributes:
+    label: What have you tried, or where did you look?

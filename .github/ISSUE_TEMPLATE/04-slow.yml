@@ -1,0 +1,84 @@
+name: It is slow, or uses too much
+description: Waiting, memory, processor, battery
+labels:
+- kind/slow
+- status/new
+type: Bug
+body:
+- type: markdown
+  attributes:
+    value: '**Everybody can read this.** Please leave out passwords, keys, private code, and names of customers.'
+- type: dropdown
+  id: area
+  attributes:
+    label: Which part of Loomset?
+    options:
+    - Board, sprints and epics
+    - Tickets and runs
+    - Topics and terminals
+    - Chats, files and voice
+    - Agents and roles
+    - Workflows
+    - Mission Control
+    - Inbox and notifications
+    - Code and pull requests
+    - Browser and simulator
+    - Tests
+    - Automations
+    - Missions
+    - Teams and seats
+    - Plans, account and payment
+    - Workspaces and settings
+    - Installing and updating
+    - The website
+    - I do not know
+  validations:
+    required: true
+- type: textarea
+  id: what
+  attributes:
+    label: What is slow, and how long does it take?
+    placeholder: Opening a topic with 12 terminals takes 6 seconds
+  validations:
+    required: true
+- type: textarea
+  id: much
+  attributes:
+    label: How much do you have in it?
+    description: 'Roughly: workspaces, tickets, topics that are open, agents at work'
+- type: input
+  id: mac
+  attributes:
+    label: Your Mac
+    placeholder: MacBook Pro, M4, 24 GB
+- type: dropdown
+  id: often
+  attributes:
+    label: How often does it happen?
+    options:
+    - Every time
+    - Often
+    - Now and then
+    - Only once
+- type: input
+  id: version
+  attributes:
+    label: Version of Loomset
+    description: 'In the menu: Loomset, About Loomset'
+    placeholder: '1.0'
+  validations:
+    required: true
+- type: input
+  id: system
+  attributes:
+    label: Version of macOS, iOS or iPadOS
+    placeholder: macOS 26.2
+- type: checkboxes
+  id: looked
+  attributes:
+    label: Before you send it
+    options:
+    - label: I looked whether somebody has written this already
+      required: true
+    - label: There is nothing private in it
+      required: true

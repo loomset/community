@@ -1,0 +1,69 @@
+name: An idea for something new
+description: Something Loomset cannot do yet
+labels:
+- kind/idea
+- status/new
+type: Feature
+body:
+- type: markdown
+  attributes:
+    value: Say what is hard today. That helps more than a finished solution.
+- type: dropdown
+  id: area
+  attributes:
+    label: Which part of Loomset?
+    options:
+    - Board, sprints and epics
+    - Tickets and runs
+    - Topics and terminals
+    - Chats, files and voice
+    - Agents and roles
+    - Workflows
+    - Mission Control
+    - Inbox and notifications
+    - Code and pull requests
+    - Browser and simulator
+    - Tests
+    - Automations
+    - Missions
+    - Teams and seats
+    - Plans, account and payment
+    - Workspaces and settings
+    - Installing and updating
+    - The website
+    - I do not know
+- type: textarea
+  id: hard
+  attributes:
+    label: What is hard today?
+    placeholder: When five agents are at work, I …
+  validations:
+    required: true
+- type: textarea
+  id: now
+  attributes:
+    label: How do you manage without it?
+- type: textarea
+  id: better
+  attributes:
+    label: How would it be better?
+    description: A drawing or an example from another program is welcome
+- type: dropdown
+  id: often
+  attributes:
+    label: How often would you use it?
+    options:
+    - Every day
+    - Every week
+    - Now and then
+  validations:
+    required: true
+- type: checkboxes
+  id: looked
+  attributes:
+    label: Before you send it
+    options:
+    - label: I looked whether somebody has written this already
+      required: true
+    - label: There is nothing private in it
+      required: true

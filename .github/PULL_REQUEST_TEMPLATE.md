@@ -1,0 +1,1 @@
+The code of Loomset is not in this repository, so there is little to change here. You found a mistake in one of these texts? Thank you: say which one. For everything else, please [write an issue](https://github.com/loomset/community/issues/new/choose).

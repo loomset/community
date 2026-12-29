@@ -1,0 +1,91 @@
+name: Loomset closed by itself
+description: The app stopped, froze, or did not start again
+labels:
+- kind/crash
+- status/new
+type: Bug
+body:
+- type: markdown
+  attributes:
+    value: |-
+      **There is a more private way.** When Loomset opens again, it asks whether to send us a report. Only we read that one. Use this form if you want to say more, or if the app does not open.
+
+      **Everybody can read this form.** Please leave out passwords, keys and private code.
+- type: dropdown
+  id: what
+  attributes:
+    label: What happened?
+    options:
+    - It closed by itself
+    - It froze, and I had to close it
+    - It does not open any more
+    - A window stayed empty
+    - The server on this Mac stopped
+  validations:
+    required: true
+- type: textarea
+  id: before
+  attributes:
+    label: What were you doing just before?
+  validations:
+    required: true
+- type: dropdown
+  id: often
+  attributes:
+    label: How often does it happen?
+    options:
+    - Every time
+    - Often
+    - Now and then
+    - Only once
+- type: dropdown
+  id: lost
+  attributes:
+    label: Is any of your work missing?
+    options:
+    - 'No'
+    - 'Yes'
+    - I am not sure
+  validations:
+    required: true
+- type: dropdown
+  id: where
+  attributes:
+    label: Where?
+    multiple: true
+    options:
+    - Mac with Apple silicon
+    - Mac with Intel
+    - iPhone
+    - iPad
+    - The website
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: Version of Loomset
+    description: 'In the menu: Loomset, About Loomset'
+    placeholder: '1.0'
+  validations:
+    required: true
+- type: input
+  id: system
+  attributes:
+    label: Version of macOS, iOS or iPadOS
+    placeholder: macOS 26.2
+- type: textarea
+  id: report
+  attributes:
+    label: The report, if you want to share it
+    description: Export it in the window that asks. It holds no code and no prompts, but read it first
+    render: text
+- type: checkboxes
+  id: looked
+  attributes:
+    label: Before you send it
+    options:
+    - label: I looked whether somebody has written this already
+      required: true
+    - label: There is nothing private in it
+      required: true

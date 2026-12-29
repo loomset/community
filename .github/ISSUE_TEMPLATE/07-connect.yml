@@ -1,0 +1,38 @@
+name: Connect a tool or a service
+description: A coding tool, a model, or a program you work with
+labels:
+- kind/connect
+- status/new
+type: Feature
+body:
+- type: input
+  id: name
+  attributes:
+    label: Which one?
+    placeholder: Bitbucket, Asana, another coding tool …
+  validations:
+    required: true
+- type: input
+  id: link
+  attributes:
+    label: Its website
+- type: textarea
+  id: do
+  attributes:
+    label: What should it do together with Loomset?
+  validations:
+    required: true
+- type: textarea
+  id: how
+  attributes:
+    label: Do you know how others connect to it?
+    description: A command, a public interface, a page that explains it
+- type: checkboxes
+  id: looked
+  attributes:
+    label: Before you send it
+    options:
+    - label: I looked whether somebody has written this already
+      required: true
+    - label: There is nothing private in it
+      required: true

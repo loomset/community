@@ -1,0 +1,82 @@
+name: It does not install or update
+description: Downloading, the first start, coding tools, an update
+labels:
+- kind/setup
+- status/new
+type: Bug
+body:
+- type: markdown
+  attributes:
+    value: '**Everybody can read this.** Please leave out passwords, keys, private code, and names of customers.'
+- type: dropdown
+  id: step
+  attributes:
+    label: Where did it stop?
+    options:
+    - Downloading
+    - Opening it for the first time
+    - Finding or installing a coding tool
+    - Signing in to a coding tool
+    - Connecting an iPhone or iPad
+    - Connecting another Mac
+    - An update
+    - Going back to the version before
+  validations:
+    required: true
+- type: textarea
+  id: says
+  attributes:
+    label: What does it say?
+    description: The words on the screen, or a picture
+  validations:
+    required: true
+- type: textarea
+  id: tried
+  attributes:
+    label: What have you tried already?
+- type: dropdown
+  id: where
+  attributes:
+    label: Where?
+    multiple: true
+    options:
+    - Mac with Apple silicon
+    - Mac with Intel
+    - iPhone
+    - iPad
+    - The website
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: Version of Loomset
+    placeholder: '1.0'
+- type: input
+  id: system
+  attributes:
+    label: Version of macOS, iOS or iPadOS
+    placeholder: macOS 26.2
+- type: dropdown
+  id: tool
+  attributes:
+    label: With which coding tool?
+    options:
+    - Claude Code
+    - Codex
+    - Gemini CLI
+    - GitHub Copilot
+    - Cursor
+    - Grok Build
+    - OpenCode
+    - A model on my own Mac
+    - None, or it does not matter
+- type: checkboxes
+  id: looked
+  attributes:
+    label: Before you send it
+    options:
+    - label: I looked whether somebody has written this already
+      required: true
+    - label: There is nothing private in it
+      required: true

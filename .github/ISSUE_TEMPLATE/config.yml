@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+- name: A weakness in security
+  url: https://github.com/loomset/community/security/advisories/new
+  about: Tell us in private. Nobody else can read it.
+- name: Your account, plan or a payment
+  url: https://github.com/loomset/community/blob/main/SUPPORT.md
+  about: Please not in public. Here is how to reach us.

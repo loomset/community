@@ -1,0 +1,87 @@
+name: Hard to see, hear or use
+description: Contrast, size, keyboard, VoiceOver, movement
+labels:
+- kind/access
+- status/new
+type: Bug
+body:
+- type: markdown
+  attributes:
+    value: '**Everybody can read this.** Please leave out passwords, keys, private code, and names of customers.'
+- type: dropdown
+  id: area
+  attributes:
+    label: Which part of Loomset?
+    options:
+    - Board, sprints and epics
+    - Tickets and runs
+    - Topics and terminals
+    - Chats, files and voice
+    - Agents and roles
+    - Workflows
+    - Mission Control
+    - Inbox and notifications
+    - Code and pull requests
+    - Browser and simulator
+    - Tests
+    - Automations
+    - Missions
+    - Teams and seats
+    - Plans, account and payment
+    - Workspaces and settings
+    - Installing and updating
+    - The website
+    - I do not know
+  validations:
+    required: true
+- type: dropdown
+  id: way
+  attributes:
+    label: How do you use it?
+    multiple: true
+    options:
+    - With the keyboard only
+    - With VoiceOver
+    - With larger text
+    - With more contrast
+    - With less movement
+    - With my voice
+    - In another way
+  validations:
+    required: true
+- type: textarea
+  id: what
+  attributes:
+    label: What is hard, or not possible?
+  validations:
+    required: true
+- type: dropdown
+  id: where
+  attributes:
+    label: Where?
+    multiple: true
+    options:
+    - Mac with Apple silicon
+    - Mac with Intel
+    - iPhone
+    - iPad
+    - The website
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: Version of Loomset
+    description: 'In the menu: Loomset, About Loomset'
+    placeholder: '1.0'
+  validations:
+    required: true
+- type: checkboxes
+  id: looked
+  attributes:
+    label: Before you send it
+    options:
+    - label: I looked whether somebody has written this already
+      required: true
+    - label: There is nothing private in it
+      required: true

@@ -1,0 +1,58 @@
+name: Make something better
+description: It works, but it could be easier
+labels:
+- kind/better
+- status/new
+type: Feature
+body:
+- type: dropdown
+  id: area
+  attributes:
+    label: Which part of Loomset?
+    options:
+    - Board, sprints and epics
+    - Tickets and runs
+    - Topics and terminals
+    - Chats, files and voice
+    - Agents and roles
+    - Workflows
+    - Mission Control
+    - Inbox and notifications
+    - Code and pull requests
+    - Browser and simulator
+    - Tests
+    - Automations
+    - Missions
+    - Teams and seats
+    - Plans, account and payment
+    - Workspaces and settings
+    - Installing and updating
+    - The website
+    - I do not know
+  validations:
+    required: true
+- type: textarea
+  id: now
+  attributes:
+    label: How is it today?
+  validations:
+    required: true
+- type: textarea
+  id: better
+  attributes:
+    label: How should it be?
+  validations:
+    required: true
+- type: textarea
+  id: why
+  attributes:
+    label: What would that change for you?
+- type: checkboxes
+  id: looked
+  attributes:
+    label: Before you send it
+    options:
+    - label: I looked whether somebody has written this already
+      required: true
+    - label: There is nothing private in it
+      required: true
